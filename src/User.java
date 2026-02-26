@@ -1,14 +1,19 @@
 import java.util.Scanner;
 
+/*This class will hold all information and methods that have to do with the user.*/
+
 class User {
-    String iD; 
-    //String userEmail;
-    //String userPassword
+    String iD; //This will be the unique id that the user uses to login/or used as there id tag for entries and how they are viewed on the journals.
+    //String userEmail;     //This could be used for user login/regs when creating the app
+    //String userPassword   //This could be the other half of the user login/regs, needs to be encrypted in some way.
 
     public User(String tag ){
         iD = tag;
     }
 
+    //This method is meant to be the proccess that creates entries by the user.
+    //Uses the scanner object reads the user input to fill in the entry object.
+    //The entry should then be added to the list of entries.
     private void createEntry(){
         Scanner userScanner = new Scanner(System.in);
         System.out.println("Enter your journal entry");
