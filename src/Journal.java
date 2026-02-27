@@ -28,4 +28,9 @@ class Journal{
     public ArrayList<User> getWriters(){
         return writers;
     }
+
+    //This method is for adding a new entry to the journal.
+    private void addEntry(Entry newEntry){
+        record.add(newEntry);
+    }
 }
