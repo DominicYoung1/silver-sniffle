@@ -8,7 +8,7 @@ class Journal{
 
     //The constructor the for this class.
     public Journal(ArrayList<Entry> log, ArrayList<User> assignedUsers){
-        log = record;
-        assignedUsers = writers;
+        record = log;
+        writers = assignedUsers;
     }
 }
