@@ -1,4 +1,10 @@
+import java.awt.Image;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Scanner;
+
+
 
 /*This class will hold all information and methods that have to do with the user.*/
 
@@ -14,11 +20,21 @@ class User {
     //This method is meant to be the proccess that creates entries by the user.
     //Uses the scanner object reads the user input to fill in the entry object.
     //The entry should then be added to the list of entries.
-    private void createEntry(){
+    private Entry createEntry(){
         Scanner userScanner = new Scanner(System.in);
         System.out.println("Enter your journal entry");
-
         String userEntry = userScanner.nextLine();
-        System.out.println("Here is your new journal entry: " + userEntry);
+        //System.out.println("Here is your new journal entry: " + userEntry);
+
+        LocalDateTime userEntryDate = LocalDateTime.now();
+        System.out.println(userEntryDate);
+
+        DateTimeFormatter formatEntryDate = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+
+        ArrayList<String> replies = new ArrayList<String>();
+        ArrayList<Image> doodles = new ArrayList<Image>();
+
+        Entry newUserEntry = new Entry(userEntry, this, formatEntryDate, replies, doodles);
+        return newUserEntry;
     }
 }
