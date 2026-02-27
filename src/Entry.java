@@ -1,21 +1,70 @@
 import java.awt.Image;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 /*This class will have all the information and memebers for the entries that users will create and add to the journal. */
 class Entry {
     String content; //The body of the written entry the users will create.
     User author;    //The user that creates the entry.
-    String date;    //The date the entry was created and added to the journal.
+    DateTimeFormatter date;    //The date the entry was created and added to the journal.
     ArrayList<String> replyList;    //The will (TEMP) serve as the place holder for replies that the other users can post to an entry.
     ArrayList<Image> doodlesList;   //This will (TEMP AND ALSO HOW THE FUCK WILL THIS WORK) serve as the placeholder for the doodles that users can reply with.
 
     //The constructor for this class.
-    public Entry(String body, User writer, String createDate, ArrayList<String> replies, ArrayList<Image> drawnReactions){
+    public Entry(String body, User writer, DateTimeFormatter createDate, ArrayList<String> replies, ArrayList<Image> drawnReactions){
         content = body;
         author = writer;
         date = createDate;
         replyList = replies;
         doodlesList = drawnReactions;
+    }
+
+    //The methods below are the setters and getters for the members on this class.
+    //SEE THE METHODS FOR THE ARRAYLISTS FOR CHANGES THEY WILL LIKELY CHANGE.
+    public void setContent(String newContent){
+        content = newContent;
+    }
+    public String getContent(){
+        return content;
+    }
+
+    public void setUser(User newUser){
+        author = newUser;
+    }
+    public User getUser(){
+        return author;
+    }
+
+    public void setDateAndTime(){
+        LocalDateTime updatedEntryDateAndTime = LocalDateTime.now();
+        DateTimeFormatter updatedFormattedDateAndTime = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+        date = updatedFormattedDateAndTime;
+    }
+    public DateTimeFormatter getDateAndTime(){
+        return date;
+    }
+
+    //There will have to be change here, logic dictates that i need to iterate through the list to find the entry i'd like to change.
+    //It is also very possible the i just wont ever need this method, but having it makes me feel like not a loser.
+    public void setReplyList(ArrayList<String> newReplyList){
+        this.replyList = newReplyList;
+    }
+    //This will also likely have to change, this seems like something that can be maybe used for the entry search? prob not.
+    //Either way there will likely need to have formatting done for this to be useful in any capacity.
+    public ArrayList<String> getReplyList(){
+        return replyList;
+    }
+
+    //There will have to be change here, logic dictates that i need to iterate through the list to find the entry i'd like to change.
+    //It is also very possible the i just wont ever need this method, but having it makes me feel like not a loser.
+    public void setDoodleList(ArrayList<Image> newDoodleList){
+        this.doodlesList = newDoodleList;
+    }
+    //This will also likely have to change, this seems like something that can be maybe used for the entry search? prob not.
+    //Either way there will likely need to have formatting done for this to be useful in any capacity.
+    public ArrayList<Image> getDoodleList(){
+        return doodlesList;
     }
 }
 

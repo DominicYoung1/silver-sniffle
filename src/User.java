@@ -17,6 +17,13 @@ class User {
         iD = tag;
     }
 
+    //The two following methods are the getter and setter for this class.
+    public void setID(String newID){
+        iD = newID;
+    }
+    public String getID(){
+        return iD;
+    }
     //This method is meant to be the proccess that creates entries by the user.
     //Uses the scanner object reads the user input to fill in the entry object.
     //The entry should then be added to the list of entries.
