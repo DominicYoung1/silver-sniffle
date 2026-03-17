@@ -36,3 +36,5 @@ Thumbs.db
 ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
+### Mac (in case collaborators use Mac) ###
+.DS_Store
