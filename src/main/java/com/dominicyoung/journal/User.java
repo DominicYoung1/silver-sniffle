@@ -41,7 +41,7 @@ class User {
         ArrayList<String> replies = new ArrayList<String>();
         ArrayList<Image> doodles = new ArrayList<Image>();
 
-        Entry newUserEntry = new Entry(userEntry, this, date, replies, doodles);
+        Entry newUserEntry = new Entry(userEntry, this, userEntryDate, replies, doodles);
         return newUserEntry;
     }
 }
