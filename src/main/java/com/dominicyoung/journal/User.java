@@ -1,3 +1,4 @@
+package main.java.com.dominicyoung.journal;
 import java.awt.Image;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -34,14 +35,13 @@ class User {
         //System.out.println("Here is your new journal entry: " + userEntry);
 
         LocalDateTime userEntryDate = LocalDateTime.now();
-        System.out.println(userEntryDate);
-
-        DateTimeFormatter formatEntryDate = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+        String date = userEntryDate.format(formatter);
 
         ArrayList<String> replies = new ArrayList<String>();
         ArrayList<Image> doodles = new ArrayList<Image>();
 
-        Entry newUserEntry = new Entry(userEntry, this, formatEntryDate, replies, doodles);
+        Entry newUserEntry = new Entry(userEntry, this, date, replies, doodles);
         return newUserEntry;
     }
 }

@@ -1,3 +1,4 @@
+package main.java.com.dominicyoung.journal;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Scanner;

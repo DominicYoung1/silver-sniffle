@@ -1,4 +1,4 @@
-
+package main.java.com.dominicyoung.journal;
 import java.util.ArrayList;
 
 /*This class will serve as the journal or 'container' for the entries. It will have a list of assigned writers and the list of entries. */

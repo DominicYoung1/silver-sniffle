@@ -1,5 +1,4 @@
-package com.dominicyoung.journal;
-
+package main.java.com.dominicyoung.journal;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
