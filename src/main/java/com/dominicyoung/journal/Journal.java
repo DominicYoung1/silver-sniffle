@@ -30,7 +30,7 @@ class Journal{
     }
 
     //This method is for adding a new entry to the journal.
-    private void addEntry(Entry newEntry){
+    public void addEntry(Entry newEntry){
         record.add(newEntry);
     }
 }

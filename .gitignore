@@ -1,60 +1,38 @@
-# =========================
-# OS Files
-# =========================
-.DS_Store
-Thumbs.db
-desktop.ini
-
-# =========================
-# Logs
-# =========================
-*.log
-
-# =========================
-# Compiled Java Files
-# =========================
-*.class
-
-# =========================
-# Build Output (Maven / Gradle / General)
-# =========================
+HELP.md
 target/
-build/
-out/
-bin/
-dist/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
 
-# =========================
-# Dependency Caches
-# =========================
-.gradle/
-
-# =========================
-# IDE - IntelliJ
-# =========================
-.idea/
-*.iml
-
-# =========================
-# IDE - Eclipse
-# =========================
-.project
+### STS ###
+.apt_generated
 .classpath
-.settings/
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
 
-# =========================
-# IDE - VS Code
-# =========================
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
 .vscode/
-
-# =========================
-# NetBeans
-# =========================
-nbproject/private/
-nbbuild/
-
-# =========================
-# Temporary Files
-# =========================
-*.tmp
-*.swp
+### Windows ###
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/

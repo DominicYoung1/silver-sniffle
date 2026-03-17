@@ -27,7 +27,7 @@ class User {
     //This method is meant to be the proccess that creates entries by the user.
     //Uses the scanner object reads the user input to fill in the entry object.
     //The entry should then be added to the list of entries.
-    private Entry createEntry(){
+    public Entry createEntry(){
         Scanner userScanner = new Scanner(System.in);
         System.out.println("Enter your journal entry");
         String userEntry = userScanner.nextLine();
