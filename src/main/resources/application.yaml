@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/journal
+    username: postgres
+    password: TempPassword#8375309
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
