@@ -1,34 +1,58 @@
-package main.java.com.dominicyoung.journal;
+package com.dominicyoung.journal;
 import java.awt.Image;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+
 
 
 /*This class will hold all information and methods that have to do with the user.*/
-
+@Entity
 class User {
-    String iD; //This will be the unique id that the user uses to login/or used as there id tag for entries and how they are viewed on the journals.
-    //String userEmail;     //This could be used for user login/regs when creating the app
-    //String userPassword   //This could be the other half of the user login/regs, needs to be encrypted in some way.
+    @Id
+    @GeneratedValue
+    Long id;
+    String penName; //This will be the unique id that the user uses to login/or used as there id tag for entries and how they are viewed on the journals.
+    String userEmail;     //This could be used for user login/regs when creating the app
+    String userPassword;   //This could be the other half of the user login/regs, needs to be encrypted in some way.
 
-    public User(String tag ){
-        iD = tag;
+    public User(String tag, String name, String cred ){
+        penName = tag;
+        userEmail = name;
+        userPassword = cred;
     }
 
-    //The two following methods are the getter and setter for this class.
+    //The following methods are the getter and setter for this class.
     public void setID(String newID){
-        iD = newID;
+        penName = newID;
     }
     public String getID(){
-        return iD;
+        return penName;
+    }
+
+    public void setPassword(String newPassword){
+        userPassword = newPassword;
+    }
+    public String getPassword(){
+        return userPassword;
+    }
+
+    public void setPenName(String newPenName){
+        penName = newPenName;
+    }
+    public String getPenName(){
+        return penName;
     }
     //This method is meant to be the proccess that creates entries by the user.
     //Uses the scanner object reads the user input to fill in the entry object.
     //The entry should then be added to the list of entries.
     public Entry createEntry(){
+        //This will need to be rewritten to account for user input coming from clicks and then user input of text.
         Scanner userScanner = new Scanner(System.in);
         System.out.println("Enter your journal entry");
         String userEntry = userScanner.nextLine();
