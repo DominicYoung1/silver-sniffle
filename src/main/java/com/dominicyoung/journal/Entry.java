@@ -1,12 +1,22 @@
-package main.java.com.dominicyoung.journal;
+package com.dominicyoung.journal;
 import java.awt.Image;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
-/*This class will have all the information and memebers for the entries that users will create and add to the journal. */
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+
+/*This class will have all the information and memebers for the entries that users will create and add to the journal.*/
+@Entity
 class Entry {
+    @Id
+    @GeneratedValue
+    Long id;
     String content; //The body of the written entry the users will create.
+    @ManyToOne
     User author;    //The user that creates the entry.
     LocalDateTime date;    //The date the entry was created and added to the journal.
     ArrayList<String> replyList;    //The will (TEMP) serve as the place holder for replies that the other users can post to an entry.
@@ -38,12 +48,17 @@ class Entry {
     }
 
     public void setDateAndTime(){
-        LocalDateTime updatedEntryDateAndTime = LocalDateTime.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
-        String date = updatedEntryDateAndTime.format(formatter);
-        }
+        LocalDateTime newDate = LocalDateTime.now();
+        date = newDate;
+    }
     public LocalDateTime getDateAndTime(){
         return date;
+    }
+
+    public String formatDate(){
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+        String formattedDate = this.date.format(formatter);
+        return formattedDate;
     }
 
     //There will have to be change here, logic dictates that i need to iterate through the list to find the entry i'd like to change.
