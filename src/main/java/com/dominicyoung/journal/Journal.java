@@ -37,7 +37,7 @@ class Journal{
     public void setWriters(ArrayList<User> newWriters){
         this.writers = newWriters;
     }
-    public Lis<User> getWriters(){
+    public List<User> getWriters(){
         return writers;
     }
 
