@@ -2,6 +2,9 @@ package com.dominicyoung.journal;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import jakarta.persistence.Id;
+
 import java.util.*;
 
 //This service serves as the home for the buiz logic between the controller and the repo.
@@ -19,5 +22,9 @@ public class EntryService {
     public Entry postCreateEntry( Entry entry) {
         entry.setDateAndTime();
         return entryRepository.save(entry);
+    }
+
+    public void deleteEntry(Long id){
+        entryRepository.deleteById(id);
     }
 }
