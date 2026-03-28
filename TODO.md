@@ -7,3 +7,6 @@ TODO LIST:
 - [ ] Handle password security
 - [ ] Build frontend
 - [ ] Set up AWS
+- [ ]PUT endpoints still to implement
+- [ ]JournalController still needs PUT and DELETE
+- [ ]UserController still needs PUT and DELETE
