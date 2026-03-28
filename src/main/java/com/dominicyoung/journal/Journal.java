@@ -19,6 +19,9 @@ class Journal{
     List<User> writers;    //This will be the list of users that are able to write/read on the journal.
 
     //The constructor the for this class.
+    public Journal(){
+        
+    }
     public Journal(ArrayList<Entry> log, ArrayList<User> assignedUsers){
         record = log;
         writers = assignedUsers;
