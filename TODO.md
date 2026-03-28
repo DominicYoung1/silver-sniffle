@@ -1,4 +1,9 @@
 TODO LIST:
-Add the service layer that will act as the buffer between the controllers and the repositories.
-Set up a CONTEXT.md file for people to follow as i build the project.
-Set up a BUILD.md file that outlines the build and tools.
+## What's Next
+- [x] Add service layer (EntryService, UserService, JournalService)
+- [ ] Add PUT and DELETE endpoints
+- [x] Build JournalController
+- [x] Auto set date on entry creation
+- [ ] Handle password security
+- [ ] Build frontend
+- [ ] Set up AWS
