@@ -12,20 +12,20 @@ import org.springframework.web.bind.annotation.RequestBody;
 public class EntryController {
     
     @Autowired
-    EntryRepository entryRepository;
+    EntryService entryService;
+
 
     @GetMapping("/entries")
     public List<Entry> getAllEntries() {
 
-        List<Entry> listOfEntries = entryRepository.findAll();
-        return listOfEntries;
+        return entryService.getAllEntries();
     }
     
     @PostMapping("/entries")
     public Entry postCreateEntry(@RequestBody Entry entry) {
         //TODO: process POST request
 
-        return entryRepository.save(entry);
+        return entryService.postCreateEntry(entry);
     }
     
 }
