@@ -8,11 +8,13 @@ import java.util.Scanner;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 
 
 /*This class will hold all information and methods that have to do with the user.*/
 @Entity
+@Table(name = "users")
 class User {
     @Id
     @GeneratedValue
@@ -21,24 +23,34 @@ class User {
     String userEmail;     //This could be used for user login/regs when creating the app
     String userPassword;   //This could be the other half of the user login/regs, needs to be encrypted in some way.
 
+    //Empty constructor for constructor overloading for Springboot.
+    public User(){
+
+    }
     public User(String tag, String name, String cred ){
         penName = tag;
         userEmail = name;
         userPassword = cred;
     }
 
-    //The following methods are the getter and setter for this class.
-    public void setID(String newID){
-        penName = newID;
-    }
-    public String getID(){
-        return penName;
-    }
+    // The following methods are the getter and setter for this class.
 
-    public void setPassword(String newPassword){
+    // public void setId(Long newId){
+    //     id = newId;
+    // }
+    public Long getId(){
+        return id;
+    }
+    public void setUserEmail(String newUserEmail){
+        userEmail = newUserEmail;
+    }
+    public String getUserEmail(){
+        return userEmail;
+    }
+    public void setUserPassword(String newPassword){
         userPassword = newPassword;
     }
-    public String getPassword(){
+    public String getUserPassword(){
         return userPassword;
     }
 

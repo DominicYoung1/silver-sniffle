@@ -23,6 +23,9 @@ class Entry {
     ArrayList<Image> doodlesList;   //This will (TEMP AND ALSO HOW THE FUCK WILL THIS WORK) serve as the placeholder for the doodles that users can reply with.
 
     //The constructor for this class.
+    public Entry(){
+        
+    }
     public Entry(String body, User writer, LocalDateTime createDate, ArrayList<String> replies, ArrayList<Image> drawnReactions){
         content = body;
         author = writer;
@@ -33,6 +36,10 @@ class Entry {
 
     //The methods below are the setters and getters for the members on this class.
     //SEE THE METHODS FOR THE ARRAYLISTS FOR CHANGES THEY WILL LIKELY CHANGE.
+    
+    public Long getId(){
+        return id;
+    }
     public void setContent(String newContent){
         content = newContent;
     }
@@ -40,10 +47,10 @@ class Entry {
         return content;
     }
 
-    public void setUser(User newUser){
-        author = newUser;
+    public void setAuthor(User newAuthor){
+        author = newAuthor;
     }
-    public User getUser(){
+    public User getAuthor(){
         return author;
     }
 
