@@ -12,20 +12,19 @@ import org.springframework.web.bind.annotation.RequestBody;
 public class UserController {
     
     @Autowired
-    UserRepository userRepository;
+    UserService userService;
 
     @GetMapping("/users")
     public List<User> getAllUsers() {
 
-        List<User> listOfUsers = userRepository.findAll();
-        return listOfUsers;
+        return userService.getAllUsers();
     }
 
     @PostMapping("/users")
     public User postCreateUser(@RequestBody User user) {
         //TODO: process POST request
         
-        return userRepository.save(user);
+        return userService.postCreateUser(user);
     }
     
     

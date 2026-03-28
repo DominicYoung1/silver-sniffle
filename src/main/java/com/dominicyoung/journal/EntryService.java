@@ -2,7 +2,6 @@ package com.dominicyoung.journal;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestBody;
 import java.util.*;
 
 //This service serves as the home for the buiz logic between the controller and the repo.
