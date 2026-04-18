@@ -9,6 +9,11 @@ public class UserService {
     
     @Autowired
     UserRepository userRepository;
+    EntryRepository entryRepository;
+
+    UserService(EntryRepository entryRepository) {
+        this.entryRepository = entryRepository;
+    }
 
     public List<User> getAllUsers() {
 
@@ -20,6 +25,21 @@ public class UserService {
         //TODO: process POST request
         
         return userRepository.save(user);
+    }
+
+    public void deleteUser(Long id){
+        List<Entry> entries = entryRepository.findAllByAuthor_Id(id);
+        User optionalAuthor = userRepository.findByPenName("Deleted User");
+        if (optionalAuthor == null){
+            User deletedUser = new User("Deleted User", "deleted@deleted.com", "deleted");
+            userRepository.save(deletedUser);
+            optionalAuthor = deletedUser;
+        }
+        for (Entry entry : entries){
+            entry.author = optionalAuthor;
+            entryRepository.save(entry);
+        }
+        userRepository.deleteById(id);
     }
 
     public User updateUser(Long id, User updatedUser){

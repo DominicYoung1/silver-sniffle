@@ -1,10 +1,10 @@
 package com.dominicyoung.journal;
+import java.util.*;
 
-import javax.swing.text.html.parser.Entity;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
 //This file will serve as the springboot and database repo file for the Entry class.
 public interface EntryRepository extends JpaRepository<Entry, Long> {
-    
+    List<Entry> findAllByAuthor_Id(Long authorId);
 }
