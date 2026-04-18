@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.*;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 
@@ -34,5 +35,11 @@ public class EntryController {
     @DeleteMapping("/entries/{id}")
     public void deleteEntry(@PathVariable Long id){
         entryService.deleteEntry(id);
+    }
+
+    @PutMapping("/entries/{id}")
+    public Entry updateEntry(@PathVariable Long id, @RequestBody Entry entity) {
+        
+        return entryService.updateEntry(id, entity);
     }
 }

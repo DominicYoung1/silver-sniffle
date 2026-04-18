@@ -27,4 +27,15 @@ public class EntryService {
     public void deleteEntry(Long id){
         entryRepository.deleteById(id);
     }
+
+    public Entry updateEntry(Long id, Entry updatedEntry){
+        Optional<Entry> existingEntry = entryRepository.findById(id);
+        if (existingEntry.isPresent()){
+            Entry oGEntry = existingEntry.get();
+            oGEntry.content = updatedEntry.content;
+            entryRepository.save(oGEntry);
+            return oGEntry;
+        }  
+        throw new RuntimeException("Entry not found.");      
+    }
 }
