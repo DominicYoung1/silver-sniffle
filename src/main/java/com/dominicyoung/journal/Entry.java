@@ -21,7 +21,7 @@ class Entry {
     LocalDateTime date;    //The date the entry was created and added to the journal.
     ArrayList<String> replyList;    //The will (TEMP) serve as the place holder for replies that the other users can post to an entry.
     ArrayList<Image> doodlesList;   //This will (TEMP AND ALSO HOW THE FUCK WILL THIS WORK) serve as the placeholder for the doodles that users can reply with.
-
+    Journal journal;
     //The constructor for this class.
     public Entry(){
         
@@ -66,6 +66,14 @@ class Entry {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
         String formattedDate = this.date.format(formatter);
         return formattedDate;
+    }
+
+    public void setJournal(Journal newJournal){
+        journal = newJournal;
+    }
+
+    public Journal getJournal(){
+        return journal;
     }
 
     //There will have to be change here, logic dictates that i need to iterate through the list to find the entry i'd like to change.
