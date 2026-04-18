@@ -30,6 +30,11 @@ class Journal{
     //The following are the setters and getters for the class.
     //The logic for setters and getters for ArrayList members seems kind of jank, there will need to be changes to what is here for sure.
     //There will likely need to be formatting done, and/or iteration through the lists.
+
+    public Long getId(){
+        return id;
+    }
+    
     public void setRecord(ArrayList<Entry> newRecord){
         this.record = newRecord;
     }
