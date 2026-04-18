@@ -32,10 +32,10 @@ src/main/java/com/dominicyoung/journal/
 - App runs on localhost:8080
 
 ## What's Next
-- [ ] Add service layer (EntryService, UserService, JournalService)
-- [ ] Add PUT and DELETE endpoints
-- [ ] Build JournalController
-- [ ] Auto set date on entry creation
+- [x] Add service layer (EntryService, UserService, JournalService)
+- [x] Add PUT and DELETE endpoints
+- [x] Build JournalController
+- [x] Auto set date on entry creation
 - [ ] Handle password security
 - [ ] Build frontend
 - [ ] Set up AWS
