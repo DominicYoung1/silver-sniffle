@@ -17,15 +17,16 @@ class Journal{
     List<Entry> record;    //This will serve as the body of the journal that will hold all of the entries.
     @ManyToMany
     List<User> writers;    //This will be the list of users that are able to write/read on the journal.
+    String journalName;    //This will be the name of the journal for the users to see.
 
     //The constructor the for this class.
     public Journal(){
         
     }
-    public Journal(ArrayList<Entry> log, ArrayList<User> assignedUsers){
-        record = log;
-        writers = assignedUsers;
-    }
+    //public Journal(ArrayList<Entry> log, ArrayList<User> assignedUsers){
+    //     record = log;
+    //     writers = assignedUsers;
+    // }
 
     //The following are the setters and getters for the class.
     //The logic for setters and getters for ArrayList members seems kind of jank, there will need to be changes to what is here for sure.
@@ -47,6 +48,13 @@ class Journal{
     }
     public List<User> getWriters(){
         return writers;
+    }
+
+    public String getJournalName(){
+        return journalName;
+    }
+    public void setJournalName(String newJournalName){
+        this.journalName = newJournalName;
     }
 
     //This method is for adding a new entry to the journal.
