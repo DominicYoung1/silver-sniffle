@@ -24,4 +24,17 @@ public class JournalService {
         entryRepository.deleteAll(entries);
         journalRepository.deleteById(id);
     }
+
+    public Journal updateJournal(Long id, Journal updatedJournal){
+        Optional<Journal> existingJournal = journalRepository.findById(id);
+        if (existingJournal.isPresent()){
+            Journal oGJournal = existingJournal.get();
+            if (updatedJournal.journalName != null){
+                oGJournal.journalName = updatedJournal.journalName;
+            }
+            journalRepository.save(oGJournal);
+            return oGJournal;
+        }
+        throw new RuntimeException("Journal not found.");
+    }
 }

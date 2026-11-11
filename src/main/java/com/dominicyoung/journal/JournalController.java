@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import java.util.*;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PutMapping;
 
 
 @RestController
@@ -29,6 +30,11 @@ public class JournalController {
     @DeleteMapping("/journals/{id}")
     public void deleteJournal(@PathVariable Long id){
         journalService.deleteJournal(id);
+    }
+
+    @PutMapping("/journals/{id}")
+    public Journal updateJournal(@PathVariable Long id, @RequestBody Journal entity){
+        return journalService.updateJournal(id, entity);
     }
     
     
