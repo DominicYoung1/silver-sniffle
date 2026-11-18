@@ -14,6 +14,8 @@ TODO LIST:
 - [ ] Connect frontend to Spring Boot API
 - [ ] Handle password security
 - [ ] Set up AWS
+- [ ] Add cookies or tokens for continous use
+- [ ] Make sure that we have endpoint token or cookie validation with an error
 
 
 
@@ -30,3 +32,12 @@ TODO LIST NOTES:
             The app needs a way to tell different journals apart when selecting which to perform user requests on. We solve this probably by
             tying the journal name to the user that created the journal. This way the app can have multiple journals with the same name 
             **HOWEVER*** users cannot. There needs to be input validation on the creation of new journals that prevents duplicate names.
+
+(Item 15): Since we are going to tie journals to the users that create them, we also need to take a closer look at users in general. This means that
+            we have to consider user login/ a closer look at user creation, and most importantly user password storage and security. I am going to look into and try hashing to see if that will work.
+
+(Item 17): Once we have the ability for users to be created, and we can protect their password. Then we need to account for continous usage, or 
+            multiple requests. The plan is to use session cookies or tokens to serve as temp auth so the user does not need to login again.
+
+(Item 18): Now that we have session cookies or tokens, the endpoints needs to be protected in the event that someone tries to send a request and 
+            does not have a valid auth token. This should send an error of some sort that communicates the problem. (Think Blackboard)
