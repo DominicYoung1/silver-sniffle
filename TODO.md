@@ -16,6 +16,8 @@ TODO LIST:
 - [ ] Set up AWS
 - [ ] Add cookies or tokens for continous use
 - [ ] Make sure that we have endpoint token or cookie validation with an error
+- [ ] Make sure a user can only have one login email. To avoid duplicates
+- [ ] Create different views of a user. One for that user, one for the public
 
 
 
@@ -41,3 +43,7 @@ TODO LIST NOTES:
 
 (Item 18): Now that we have session cookies or tokens, the endpoints needs to be protected in the event that someone tries to send a request and 
             does not have a valid auth token. This should send an error of some sort that communicates the problem. (Think Blackboard)
+
+(Item 20): The idea here is based on the experience of wanting to look at your view your own account info when logged in as a user. It should be
+            easy to see your own email, and your own pen name, however if other want to look at you as a writer for any reason they should have 
+            a different view, they should only see your pen name.

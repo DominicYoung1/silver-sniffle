@@ -1,8 +1,8 @@
 spring:
+  config:
+    import: optional:file:./application-secrets.yml
   datasource:
     url: jdbc:postgresql://localhost:5432/journal
-    username: postgres
-    password: TempPassword#8675309
   jpa:
     hibernate:
       ddl-auto: update
